@@ -1,10 +1,10 @@
-#hkbar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 6px}#hkbar .hkb{flex:1 1 45%;width:auto;height:auto;min-height:52px;padding:6px 8px;border-radius:12px;border:2px solid #1F3A5F;background:#fff;color:#1F3A5F;font-size:15px;font-weight:700;line-height:1.2;white-space:normal}
-#hkbar .hkb small{display:block;font-size:12px;font-weight:600;opacity:.85}#hkbar .hkb.hkon{background:#1F3A5F;color:#fff}
+#hkbar{display:flex;gap:4px;margin:6px 0 4px}#hkbar .hkb{flex:1 1 0;min-width:0;width:auto;height:auto;min-height:48px;padding:4px 3px;border-radius:10px;border:2px solid #1F3A5F;background:#fff;color:#1F3A5F;font-size:12.5px;font-weight:700;line-height:1.15;white-space:normal}
+#hkbar .hkb small{display:block;font-size:10.5px;font-weight:600;opacity:.85;margin-top:1px}#hkbar .hkb.hkon{background:#1F3A5F;color:#fff}
 #hkbar #hkupd.hknew{background:#C62828;border-color:#C62828;color:#fff;animation:hkp 1.2s ease-in-out infinite}@keyframes hkp{50%{box-shadow:0 0 0 6px rgba(198,40,40,.25)}}
 #hknews,#hkguide,#hkhome{background:#fff;border-radius:12px;padding:10px 12px;margin:0 0 10px;box-shadow:0 1px 2px rgba(0,0,0,.08);font-size:15px}#hknews{border:2px solid #C62828}#hknews ul{margin:6px 0 0 18px;padding:0}
-#hkcount{font-size:14px;color:#1F3A5F;font-weight:700;margin:0 4px 8px}.row.hkheard{border-left:6px solid #2E7D32}
+#hkcount{font-size:13px;color:#1F3A5F;font-weight:700;margin:0 4px 4px}.row.hkheard{border-left:6px solid #2E7D32}
 a.hkcont{display:block;background:#2E7D32;color:#fff;text-decoration:none;border-radius:12px;padding:12px;font-size:18px;font-weight:800}a.hkcont small{display:block;font-size:13px;font-weight:600}
 .hkdays{margin:8px 0 0;font-size:14px}.hkpg{float:right;font-size:13px;color:#2E7D32;font-weight:700}
 body.hklfon .row:not(.hkshow) .tx .k,body.hklfon .row:not(.hkshow) .tx .r,body.hklfon .row:not(.hkshow) .tx .en{filter:blur(7px);user-select:none}
 body.hklfon .row:not(.hkshow) .tx::before{content:"👂 Listen twice, then the words appear · 두 번 듣고 보기";display:block;font-size:12px;color:#1F3A5F;font-weight:700;margin-bottom:2px}
-body.hkrom-hide .row .r{display:none}body.hkrom-tap .row .r:not(.hkrv){color:transparent;background:#E6ECF5;border-radius:6px;cursor:pointer}body.hkrom-tap .row .r:not(.hkrv)::before{content:"Aa tap to see";color:#5A6B85;font-style:normal;font-size:12px}
+body.hkrom-hide .row .r{display:none}body.hkrom-tap .row .r:not(.hkrv){color:transparent;background:#E6ECF5;border-radius:6px;cursor:pointer}body.hkrom-tap .row .r:not(.hkrv)::before{content:"Tap to see";color:#5A6B85;font-style:normal;font-size:12px}

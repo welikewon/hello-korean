@@ -1,11 +1,11 @@
 {
- "version": "2026.12.02-1",
+ "version": "2026.12.02-2",
  "date": "2026-12-02",
  "notes": [
-  "App update: an Update button shows when new lessons are ready (red = tap to update).",
-  "Works offline: pages you opened, and the audio you played or saved, keep working without internet. Add it to your Home Screen.",
-  "Your progress stays on this phone: lines you heard, days you studied, and Continue where you stopped.",
-  "👂 Listen first: the words stay hidden until you hear the line twice.",
-  "Aa Romanization: Show, Tap to see, or Hide - read Hangul more and more."
+  "Update button: when new lessons are ready, it turns red. Tap it to update.",
+  "Works offline: pages you've opened and audio you've played or saved work without internet. Add it to your Home Screen.",
+  "Your progress stays on this phone: lines you've heard, days you've studied, and Continue where you left off.",
+  "👂 Listen first: the words stay hidden until you've heard the line twice.",
+  "Romanization: turn it on, tap to see it, or turn it off, so you read more and more Hangul."
  ]
 }
