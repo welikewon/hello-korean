@@ -1,4 +1,4 @@
-window.HKV="2026.12.02-2";
+window.HKV="2026.12.02-3";
 /* Hello, Korean! app layer (phase A): update button + offline (service worker) + progress on this phone + listen-first + romanization fade.
    Added on top of the existing pages: no page ids, anchors (QR deep links) or audio names change. */
 (function(){var V=window.HKV||'0';
@@ -37,12 +37,14 @@ check();document.addEventListener('visibilitychange',function(){if(!document.hid
 /* ---------- progress on this phone (no account) ---------- */
 var P=get('hk-prog',{});P[page]=P[page]||{};
 /* a line counts as heard when its sound has played (recording: 1 s or the end; phone voice: the end) - not on the tap */
-var PEND=null;
+var PEND=null,LASTROW=null,LASTT=0;
 function onHeard(row){heard(row);plays[row.id]=(plays[row.id]||0)+1;if(plays[row.id]>=2)row.classList.add('hkshow');window.__hkPlays=plays;}
 try{var _pl=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){var a=this,row=PEND;PEND=null;
  if(row&&!a.__hk){a.__hkRow=row;a.__hk=1;var f=function(){if(a.__hkRow&&(a.currentTime>=Math.min(1,(a.duration||9)*0.6))){var r=a.__hkRow;a.__hkRow=null;onHeard(r);}};a.addEventListener('timeupdate',f);a.addEventListener('ended',function(){if(a.__hkRow){var r=a.__hkRow;a.__hkRow=null;onHeard(r);}});}
- else if(row)a.__hkRow=row;return _pl.apply(this,arguments);};}catch(e){}
-try{if(window.speechSynthesis){var _sp=speechSynthesis.speak.bind(speechSynthesis);speechSynthesis.speak=function(u){var row=PEND;PEND=null;if(row&&u&&u.addEventListener)u.addEventListener('end',function(){onHeard(row);});return _sp(u);};}}catch(e){}
+ else if(row)a.__hkRow=row;
+ if(!a.__hkE){a.__hkE=1;a.addEventListener('error',function(){if(a.__hkRow){PEND=a.__hkRow;a.__hkRow=null;}},true);}   /* no recording -> the page reads it with the phone voice: count that one */
+ var pr=_pl.apply(this,arguments);if(pr&&pr.catch)pr.catch(function(){if(a.__hkRow){PEND=a.__hkRow;a.__hkRow=null;}});return pr;};}catch(e){}
+try{if(window.speechSynthesis){var _sp=speechSynthesis.speak.bind(speechSynthesis);speechSynthesis.speak=function(u){var row=PEND||(Date.now()-LASTT<5000?LASTROW:null);PEND=null;LASTROW=null;if(row&&u&&u.addEventListener)u.addEventListener('end',function(){onHeard(row);});return _sp(u);};}}catch(e){}
 function heard(row){if(!row||!row.id)return;var first=!P[page][row.id];P[page][row.id]=today();put('hk-prog',P);put('hk-last',{page:page,id:row.id,t:Date.now()});row.classList.add('hkheard');
  var days=get('hk-days',[]);if(days.indexOf(today())<0){days.push(today());put('hk-days',days.slice(-60));}if(first)paintCount();}
 var rows=$$('.row[id]');rows.forEach(function(r){if(P[page][r.id])r.classList.add('hkheard');});
@@ -56,11 +58,11 @@ $('#hklf').onclick=function(){setLF(!LF);};setLF(LF);
 var qzb=$('#qz');if(qzb)qzb.addEventListener('click',function(){setTimeout(function(){if(qzb.getAttribute('aria-pressed')==='true'&&LF)setLF(false);},0);});
 /* ---------- romanization: Show -> Tap to see -> Hide ---------- */
 var RM=['show','tap','hide'],RL={show:'On',tap:'Tap to see',hide:'Off'},rom=get('hk-rom','show');if(RM.indexOf(rom)<0)rom='show';
-function setRom(m){rom=m;put('hk-rom',m);RM.forEach(function(x){document.body.classList.toggle('hkrom-'+x,x===m);});$('#hkrom').innerHTML='Aa Romanization: '+RL[m]+'<small>로마자 · '+(m==='show'?'켜기':m==='tap'?'눌러서 보기':'끄기')+'</small>';}
+function setRom(m){rom=m;put('hk-rom',m);RM.forEach(function(x){document.body.classList.toggle('hkrom-'+x,x===m);});$('#hkrom').innerHTML='Aa '+RL[m]+'<small>Romanization · 로마자</small>';$('#hkrom').setAttribute('aria-label','Romanization: '+RL[m]);}
 $('#hkrom').onclick=function(){setRom(RM[(RM.indexOf(rom)+1)%3]);};setRom(rom);
 /* clicks: play buttons count as hearing; tapping a hidden line / romanization reveals it */
 document.addEventListener('click',function(e){var b=e.target.closest('.row .btn button');
- if(b){PEND=b.closest('.row');return;}
+ if(b){PEND=b.closest('.row');LASTROW=PEND;LASTT=Date.now();return;}
  var r=e.target.closest('.row .r');if(r&&rom==='tap'){r.classList.add('hkrv');return;}
  var t=e.target.closest('.row .tx');if(t&&LF&&!t.closest('.row').classList.contains('hkshow')&&!e.target.closest('a')){t.closest('.row').classList.add('hkshow');}},true);
 /* ---------- save this page for offline ---------- */

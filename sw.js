@@ -1,6 +1,6 @@
 /* Hello, Korean! offline: pages network-first (updates show at once, cached copy when offline); audio cache-first (saved after the first play) */
-var V='2026.12.02-2',PAGES='hk-pages-'+V,AUDIO='hk-audio';
-var CORE=["everyday.html", "food.html", "gospel.html", "hangul.html", "index-g.html", "index.html", "living.html", "numbers.html", "ourweeks.html", "patterns-g.html", "patterns.html", "reading.html", "sounds.html", "talk-g.html", "talk.html", "travel.html", "u1.html", "u2.html", "u3.html", "u4.html", "u5.html", "u6.html", "u7.html", "verses.html", "words.html", "hk-app.js?v=2026.12.02-2", "hk-app.css?v=2026.12.02-2", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
+var V='2026.12.02-3',PAGES='hk-pages-'+V,AUDIO='hk-audio';
+var CORE=["everyday.html", "food.html", "gospel.html", "hangul.html", "index-g.html", "index.html", "living.html", "numbers.html", "ourweeks.html", "patterns-g.html", "patterns.html", "reading.html", "sounds.html", "talk-g.html", "talk.html", "travel.html", "u1.html", "u2.html", "u3.html", "u4.html", "u5.html", "u6.html", "u7.html", "verses.html", "words.html", "hk-app.js?v=2026.12.02-3", "hk-app.css?v=2026.12.02-3", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 self.addEventListener('install',function(e){e.waitUntil(caches.open(PAGES).then(function(c){return c.addAll(CORE.map(function(u){return new Request(u,{cache:'reload'});}));}));});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k.indexOf('hk-pages-')===0&&k!==PAGES;}).map(function(k){return caches.delete(k);}));}).then(function(){return self.clients.claim();}));});
 self.addEventListener('message',function(e){if(e.data==='skip')self.skipWaiting();});
